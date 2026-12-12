@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">KillOne</string>
+    <string name="accessibility_service_label">KillOne Auto Force-Stop</string>
+    <string name="accessibility_service_description">Digunakan oleh KillOne untuk menekan tombol Paksa Berhenti (Force Stop) dan konfirmasi secara otomatis pada halaman Info Aplikasi. Tidak membaca data pribadi atau input teks Anda.</string>
+    <string name="tile_label">KillOne</string>
+    <string name="widget_label">KillOne RAM &amp; 1-Tap Kill</string>
+</resources>

@@ -1,0 +1,4 @@
+-keep class com.killone.app.service.KillAccessibilityService { *; }
+-keep class com.killone.app.service.KillQuickTileService { *; }
+-keep class com.killone.app.widget.KillWidgetProvider { *; }
+-keep class com.killone.app.data.** { *; }

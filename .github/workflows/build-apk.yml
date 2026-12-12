@@ -1,0 +1,71 @@
+name: Build KillOne Android APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug & Release APK
+        run: gradle assembleDebug assembleRelease --stacktrace
+
+      - name: Sign Release APK for Direct Install
+        shell: bash
+        run: |
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
+          UNSIGNED_APK="app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED_APK="app/build/outputs/apk/release/app-release-aligned.apk"
+          SIGNED_APK="app/build/outputs/apk/release/KillOne-release-signed.apk"
+
+          keytool -genkey -v \
+            -keystore release-temp.jks \
+            -alias killone \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass killone123 \
+            -keypass killone123 \
+            -dname "CN=KillOne, OU=Mobile, O=KillOne, L=Jakarta, ST=JK, C=ID"
+
+          "$BUILD_TOOLS_DIR/zipalign" -v -p 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks release-temp.jks \
+            --ks-key-alias killone \
+            --ks-pass pass:killone123 \
+            --key-pass pass:killone123 \
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
+
+          "$BUILD_TOOLS_DIR/apksigner" verify "$SIGNED_APK"
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KillOne-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload Signed Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KillOne-release-apk
+          path: app/build/outputs/apk/release/KillOne-release-signed.apk
