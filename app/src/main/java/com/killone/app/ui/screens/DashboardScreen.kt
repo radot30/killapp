@@ -313,7 +313,7 @@ fun DashboardScreen(
             )
             Spacer(modifier = Modifier.width(12.dp))
             Text(
-                text = "Tips: Tambahkan ubin Quick Settings "KillOne" di panel notifikasi atau Widget layar utama untuk pembersihan 1 ketukan kapan saja.",
+                text = "Tips: Tambahkan ubin Quick Settings \"KillOne\" di panel notifikasi atau Widget layar utama untuk pembersihan 1 ketukan kapan saja.",
                 color = TextSecondary,
                 fontSize = 12.sp,
                 lineHeight = 17.sp
@@ -351,7 +351,7 @@ private fun AccessibilitySetupCard(onOpenSettings: () -> Unit) {
         }
 
         Text(
-            text = "Aktifkan "KillOne Auto Force-Stop" di menu Aksesibilitas agar aplikasi dapat menekan Paksa Berhenti secara otomatis. Pada Android 13+/ColorOS, izinkan "Setelan terbatas" di Info Aplikasi KillOne jika opsi terkunci.",
+            text = "Aktifkan \"KillOne Auto Force-Stop\" di menu Aksesibilitas agar aplikasi dapat menekan Paksa Berhenti secara otomatis. Pada Android 13+/ColorOS, izinkan \"Setelan terbatas\" di Info Aplikasi KillOne jika opsi terkunci.",
             color = TextSecondary,
             fontSize = 12.sp,
             lineHeight = 18.sp

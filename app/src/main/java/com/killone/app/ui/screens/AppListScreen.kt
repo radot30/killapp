@@ -177,8 +177,7 @@ fun AppListScreen(
             ) {
                 Text(
                     text = if (whitelistOnly) {
-                        "Belum ada aplikasi di Whitelist.
-Tambahkan dari tab Aplikasi."
+                        "Belum ada aplikasi di Whitelist.\nTambahkan dari tab Aplikasi."
                     } else {
                         "Tidak ada aplikasi yang cocok."
                     },
